@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvdspqqyw048b"]
+
+[ext_resource type="PackedScene" uid="uid://bdoj1khd5il7r" path="res://sprite_2d.tscn" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://b8p8wiqxoto45" path="res://tilemap.jpg" id="2_oi3di"]
+[ext_resource type="Script" uid="uid://cw2o73ndbp16w" path="res://texture_rect.gd" id="3_0b4ue"]
+
+[sub_resource type="TileSet" id="TileSet_f2txt"]
+
+[node name="Level" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_f2txt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_oi3di")
+
+[node name="TextureRect" type="TextureRect" parent="Sprite2D"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.1
+texture = ExtResource("2_oi3di")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("3_0b4ue")
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="Sprite2D" instance=ExtResource("1_u52ul")]
